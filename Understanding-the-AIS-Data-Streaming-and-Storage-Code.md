@@ -10,13 +10,13 @@ The provided code accomplishes the following key tasks:
 
 The code starts by importing essential Python libraries to support its functionality.
 
-`import asyncio
+```import asyncio
 import websockets
 import json
 from datetime import datetime, timedelta
 from sqlalchemy import create_engine, Column, Integer, Float, String, DateTime
 from sqlalchemy.orm import sessionmaker
-from sqlalchemy.ext.declarative import declarative_base`
+from sqlalchemy.ext.declarative import declarative_base```
 
 2. Database Configuration:
 
