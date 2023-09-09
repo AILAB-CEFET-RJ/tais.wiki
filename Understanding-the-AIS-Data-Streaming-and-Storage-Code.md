@@ -74,30 +74,30 @@ It sends a subscription message to the AIS stream, specifying an API key and a b
 
 The code enters a loop to receive and process incoming AIS messages. When a "PositionReport" message is received, it extracts relevant data fields such as ship ID, latitude, longitude, ship name, and timestamp. The timestamp is converted to a SQL-compatible format.
 
-`async for message_json in websocket:`
-    `message = json.loads(message_json)`
-    `message_type = message["MessageType"]`
+``async for message_json in websocket:``
+    ``message = json.loads(message_json)``
+    ``message_type = message["MessageType"]``
 
-    `if message_type == "PositionReport":`
-        `# Extract AIS data fields`
-        `ais_message = message['Message']['PositionReport']`
-        `ship_id = ais_message['UserID']`
-        `latitude = ais_message['Latitude']`
-        `longitude = ais_message['Longitude']`
-        `ship_name = message['MetaData']['ShipName']`
-        `ship_name = ship_name.replace(" ", "")`
-        `timestamp_string = message['MetaData']['time_utc']`
+    ``if message_type == "PositionReport":``
+        ``# Extract AIS data fields``
+        ``ais_message = message['Message']['PositionReport']``
+        ``ship_id = ais_message['UserID']``
+        ``latitude = ais_message['Latitude']``
+        ``longitude = ais_message['Longitude']``
+        ``ship_name = message['MetaData']['ShipName']``
+        ``ship_name = ship_name.replace(" ", "")``
+        ``timestamp_string = message['MetaData']['time_utc']``
 
-        `# Convert timestamp to SQL-compatible format`
-        `formatted_input = timestamp_string.split('.')[0].strip()`
-        `input_datetime = datetime.strptime(formatted_input, '%Y-%m-%d %H:%M:%S')`
-        `sql_datetime = input_datetime.strftime('%Y-%m-%d %H:%M:%S')`
+        ``# Convert timestamp to SQL-compatible format``
+        ``formatted_input = timestamp_string.split('.')[0].strip()``
+        ``input_datetime = datetime.strptime(formatted_input, '%Y-%m-%d %H:%M:%S')``
+        ``sql_datetime = input_datetime.strftime('%Y-%m-%d %H:%M:%S')``
 
-        `# Create an instance of AISData and add it to the session`
-        `ais_data = AISData(`
-            `ship_id=ship_id, latitude=latitude, longitude=longitude, ship_name=ship_name, time_utc=sql_datetime)`
-        `session.add(ais_data)`
-        `session.commit()`
+        ``# Create an instance of AISData and add it to the session``
+        ``ais_data = AISData(``
+            ``ship_id=ship_id, latitude=latitude, longitude=longitude, ship_name=ship_name, time_utc=sql_datetime)``
+        ``session.add(ais_data)``
+        ``session.commit()``
 
 9. Main Function:
 
