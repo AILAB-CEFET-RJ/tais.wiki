@@ -1,5 +1,3 @@
-# Project Setup
-
 The project is bootstrapped with [Create React App](https://github.com/facebook/create-react-app), as mentioned in the [README.md](https://github.com/MLRG-CEFET-RJ/tais/blob/vini-branch/README.md).
 
 ## Main Technologies
